@@ -60,6 +60,10 @@ Notes placed in the **vault root** (no subfolder) are served at `/slug` with no 
 - **Mermaid** — fenced ` ```mermaid ``` ` blocks rendered client-side via Mermaid.js; adapts to dark and light theme automatically
 - **LaTeX / KaTeX** — `$inline$` and `$$block$$`; expressions protected from the markdown parser before rendering; escape a literal dollar with `\$`
 
+### Tasks
+
+- **Tasks queries** — ` ```tasks ``` ` blocks (Obsidian Tasks plugin) run server-side over every vault note's `- [ ]` items: `not done`/`done`, `due today|tomorrow|before|after|on <date>|this <weekday>|this week`, `no due date`, `tags include`, `path includes`, `description includes`, `priority is`, `sort by`, `limit`, `hide due date`; empty results render "0 tasks". Dates are evaluated when the page is (re)rendered.
+
 ### Dataview
 
 - **Table and list queries** — `TABLE` and `LIST` queries in fenced ` ```dataview ``` ` blocks executed server-side; supports `FROM`, `WHERE`, `SORT`, `LIMIT`, `GROUP BY` with per-group headings; `TABLE` auto-prepends a File column matching Obsidian's output; `FROM` supports `"folder1" OR "folder2"` and `AND` for multi-folder filtering
@@ -299,6 +303,7 @@ The repo ships a GitHub Actions workflow that builds and pushes a fresh image to
 app.py                  Flask app, single catch-all route
 config.py               Loads .env, VAULT_PATH, tag constants
 obsidian_syntax.py      Obsidian-specific converters: wiki-links, callouts, embeds, math, block IDs
+tasks.py                Server-side Obsidian Tasks query engine (```tasks blocks)
 dataview.py             Server-side Dataview query engine (TABLE/LIST/FROM/WHERE/SORT/LIMIT/GROUP BY)
 bases.py                Obsidian Bases renderer (type:table filtered views)
 canvas.py               Canvas renderer (nodes + SVG edges → HTML)

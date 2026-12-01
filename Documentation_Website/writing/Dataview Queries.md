@@ -142,5 +142,17 @@ Both syntaxes work; use `$=` for compatibility with the Obsidian editor (JS quer
 1. Using `$=`: `$= dv.pages("#database").length`
 2. Using `=`: `= dv.pages("#database").length`
 
+## Tasks queries
 
+Fenced `tasks` blocks from the Obsidian Tasks plugin are executed on the server over every `- [ ]` item in the vault:
+
+````markdown
+```tasks
+not done
+due today
+sort by due
+```
+````
+
+Supported lines: `not done`, `done`, `due today|tomorrow|yesterday|this week|this <weekday>|<YYYY-MM-DD>` (prefix with `before`/`after`), `no due date`, `tags include #tag`, `path includes text`, `description includes text`, `priority is high`, `sort by due|priority|path`, `limit N`, `hide due date`. If nothing matches, the block shows "0 tasks". "Today" is resolved when the page is rendered, so it refreshes on the next vault change.
 

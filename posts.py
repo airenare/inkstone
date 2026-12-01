@@ -11,6 +11,7 @@ import yaml
 
 from config import VAULT_PATH, vault_attachment_href
 from converters import slugify, render_markdown, extract_h1
+from tasks import extract_tasks
 from view_helpers import get_related
 from bases import (
     base_filename_publish_meta,
@@ -893,6 +894,7 @@ def load_posts():
                 "title": dv_title,
                 "metadata": metadata,
                 "tags": dv_tags,
+                "tasks": extract_tasks(md),
                 "section": dv_section,
                 "url_path": dv_url,
                 "file": {
