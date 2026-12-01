@@ -31,6 +31,10 @@ if ATTACHMENTS_PATH and not os.path.isdir(ATTACHMENTS_PATH):
     ATTACHMENTS_PATH = None
 
 VAULT_REPO = os.getenv("VAULT_REPO") or None
+
+# Optional IANA timezone (e.g. "America/Los_Angeles") used to resolve
+# "today" in ```tasks queries. Defaults to the server's local timezone.
+TIMEZONE = os.getenv("TIMEZONE") or None
 WEBHOOK_SECRET = os.getenv("WEBHOOK_SECRET") or None
 
 # Optional token to unlock private notes for permitted guests.

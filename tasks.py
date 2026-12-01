@@ -10,8 +10,11 @@ Implements a subset of the Tasks plugin's query language for
 Only converters.py imports from this module.
 """
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from html import escape
+from zoneinfo import ZoneInfo
+
+from config import TIMEZONE
 
 _TASK_RE = re.compile(r"^\s*[-*+] \[([^\]])\] (.*)$")
 _DUE_RE = re.compile(r"\U0001F4C5\s*(\d{4}-\d{2}-\d{2})")
@@ -36,6 +39,31 @@ _WEEKDAYS = [
     "saturday", "sunday",
 ]
 _FENCE_OPEN = re.compile(r"^(`{3,}|~{3,})(\w*)")
+
+# Render-date tracking: pages using relative dates ("due today") must be
+# re-rendered when the calendar day changes.
+_state = {"date": None, "relative": False}
+try:
+    _TZ = ZoneInfo(TIMEZONE) if TIMEZONE else None
+except Exception:
+    print(f"WARNING: invalid TIMEZONE '{TIMEZONE}'. Ignoring.")
+    _TZ = None
+
+
+def today():
+    """Today's date in the configured timezone (server-local if unset)."""
+    return datetime.now(_TZ).date()
+
+
+def begin_render():
+    """Call at the start of a full vault load."""
+    _state["date"] = today()
+    _state["relative"] = False
+
+
+def date_rolled_over():
+    """True if a relative-date query was rendered on an earlier day."""
+    return _state["relative"] and _state["date"] != today()
 
 
 def extract_tasks(md):
@@ -156,6 +184,8 @@ def _parse_query(text):
 def _due_filter(expr):
     m = re.match(r"^(before|after|on)?\s*(.+)$", expr)
     kind, rest = m.group(1), m.group(2)
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", rest.strip()):
+        _state["relative"] = True
 
     def check(task, today):
         due = task["due"]
@@ -274,7 +304,7 @@ def convert_tasks(md, dataview_index, today=None):
 
     Blocks nested inside another fenced block are left as literal code.
     """
-    today = today or date.today()
+    today = today or globals()["today"]()
     lines = md.split("\n")
     output = []
     fence_marker = None

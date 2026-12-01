@@ -24,6 +24,7 @@ HIDE_ATTRIBUTION=0
 | `SECRET_KEY` | Recommended | `inkstone-dev-secret` | Flask session signing key. Sessions are invalidated on restart if not set. |
 | `ACCESS_TOKEN` | No | — | Master key that unlocks **all** private notes. Set to a long random string. |
 | `HIDE_ATTRIBUTION` | No | `0` | Set to `1` or `true` to remove the "built with InkStone" footer line. |
+| `TIMEZONE` | No | server local | IANA timezone (e.g. `America/Los_Angeles`) used to resolve "today" in `tasks` queries. Set it on Docker/VPS hosts that run in UTC. |
 | `GISCUS_REPO` | No* | — | GitHub repo for Giscus comments (e.g. `user/repo`). All three Giscus vars required. |
 | `GISCUS_REPO_ID` | No* | — | Giscus repo ID from [giscus.app](https://giscus.app). |
 | `GISCUS_CATEGORY_ID` | No* | — | Giscus discussion category ID. |

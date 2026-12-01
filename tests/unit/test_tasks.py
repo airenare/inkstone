@@ -44,3 +44,21 @@ def test_nested_fence_left_literal():
     idx = _index("- [ ] x")
     md = "````md\n```tasks\nnot done\n```\n````"
     assert convert_tasks(md, idx, today=TODAY) == md
+
+
+def test_rollover_only_for_relative_dates(monkeypatch):
+    import tasks
+
+    idx = _index("- [ ] x 📅 2026-12-01")
+    monkeypatch.setattr(tasks, "today", lambda: date(2026, 12, 1))
+    tasks.begin_render()
+    convert_tasks("```tasks\ndue on 2026-12-01\n```", idx, today=TODAY)
+    monkeypatch.setattr(tasks, "today", lambda: date(2026, 12, 2))
+    assert not tasks.date_rolled_over()
+
+    monkeypatch.setattr(tasks, "today", lambda: date(2026, 12, 1))
+    tasks.begin_render()
+    convert_tasks("```tasks\ndue today\n```", idx, today=TODAY)
+    assert not tasks.date_rolled_over()
+    monkeypatch.setattr(tasks, "today", lambda: date(2026, 12, 2))
+    assert tasks.date_rolled_over()

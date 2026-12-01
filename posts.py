@@ -11,7 +11,7 @@ import yaml
 
 from config import VAULT_PATH, vault_attachment_href
 from converters import slugify, render_markdown, extract_h1
-from tasks import extract_tasks
+from tasks import begin_render, date_rolled_over, extract_tasks
 from view_helpers import get_related
 from bases import (
     base_filename_publish_meta,
@@ -676,6 +676,7 @@ def _parse_date(date, filepath):
 
 def load_posts():
     global _last_signature
+    begin_render()
     scan_signature = vault_signature()
     all_posts = {}
     section_routes = {}
@@ -1541,7 +1542,7 @@ def maybe_reload():
     try:
         signature = vault_signature()
         _last_check_time = time.time()
-        if signature != _last_signature:
+        if signature != _last_signature or date_rolled_over():
             print("Reloading vault...")
             (ALL_POSTS, SECTION_ROUTES, WEBSITE_NAME, SITE_THEME, DEFAULT_THEME,
              DATAVIEW_INDEX, PRIVATE_ROUTES, PRIVATE_RENDERED, MENU_POSTS,

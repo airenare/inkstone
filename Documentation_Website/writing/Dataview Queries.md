@@ -154,5 +154,5 @@ sort by due
 ```
 ````
 
-Supported lines: `not done`, `done`, `due today|tomorrow|yesterday|this week|this <weekday>|<YYYY-MM-DD>` (prefix with `before`/`after`), `no due date`, `tags include #tag`, `path includes text`, `description includes text`, `priority is high`, `sort by due|priority|path`, `limit N`, `hide due date`. If nothing matches, the block shows "0 tasks". "Today" is resolved when the page is rendered, so it refreshes on the next vault change.
+Supported lines: `not done`, `done`, `due today|tomorrow|yesterday|this week|this <weekday>|<YYYY-MM-DD>` (prefix with `before`/`after`), `no due date`, `tags include #tag`, `path includes text`, `description includes text`, `priority is high`, `sort by due|priority|path`, `limit N`, `hide due date`. If nothing matches, the block shows "0 tasks". Relative dates (`today`, `this week`, …) are resolved when the vault is rendered. If any page uses them, the engine automatically re-renders the vault on the first request after midnight, so lists never go stale. Set `TIMEZONE` (e.g. `America/Los_Angeles`) so midnight is yours rather than the server's.
 

@@ -32,6 +32,7 @@ Configuration: set `VAULT_PATH` in `.env` to point at the Obsidian vault directo
 - `SECRET_KEY` — Flask session signing key. Set to a long random string in production. Defaults to `"inkstone-dev-secret"` (sessions invalidated on restart if not set).
 - `INKSTONE_EXIT_ON_STDIN_EOF` — set to `1` to make the dev server exit when its stdin closes (used by the Obsidian plugin so the server dies with its parent). Implemented in `stdin_watch.py`, which imports nothing else from InkStone.
 - `HIDE_ATTRIBUTION` — set to `"1"` or `"true"` to remove the "built with InkStone" footer line.
+- `TIMEZONE` — IANA timezone (e.g. `America/Los_Angeles`) for resolving "today" in ` ```tasks ` queries; defaults to server local. Vault auto-reloads after midnight if any page uses relative-date task queries (`tasks.date_rolled_over()` checked in `maybe_reload()`).
 - `GISCUS_REPO`, `GISCUS_REPO_ID`, `GISCUS_CATEGORY_ID` — all three required to enable Giscus comments.
 - `VAULT_REPO` — Git URL to clone a private vault at Docker build time.
 - `WEBHOOK_SECRET` — secret for validating GitHub webhook payloads on `/webhook`.

@@ -62,7 +62,7 @@ Notes placed in the **vault root** (no subfolder) are served at `/slug` with no 
 
 ### Tasks
 
-- **Tasks queries** — ` ```tasks ``` ` blocks (Obsidian Tasks plugin) run server-side over every vault note's `- [ ]` items: `not done`/`done`, `due today|tomorrow|before|after|on <date>|this <weekday>|this week`, `no due date`, `tags include`, `path includes`, `description includes`, `priority is`, `sort by`, `limit`, `hide due date`; empty results render "0 tasks". Dates are evaluated when the page is (re)rendered.
+- **Tasks queries** — ` ```tasks ``` ` blocks (Obsidian Tasks plugin) run server-side over every vault note's `- [ ]` items: `not done`/`done`, `due today|tomorrow|before|after|on <date>|this <weekday>|this week`, `no due date`, `tags include`, `path includes`, `description includes`, `priority is`, `sort by`, `limit`, `hide due date`; empty results render "0 tasks". Relative dates are re-evaluated automatically: the vault re-renders on the first request after midnight when any page uses them. Set `TIMEZONE` (IANA name, e.g. `America/Los_Angeles`) to control when the day rolls over; defaults to the server's timezone.
 
 ### Dataview
 
