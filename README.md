@@ -125,6 +125,7 @@ Notes placed in the **vault root** (no subfolder) are served at `/slug` with no 
 
 - **RSS feed** — latest 20 posts at `/feed.xml`; per-section feeds at `/blog/feed.xml`, `/gallery/feed.xml`, etc.
 - **Sitemap** — auto-generated from all published routes at `/sitemap.xml`
+- **Health check** — `/healthz` returns `200 {"status":"ok","version":…,"pages":N}` once the vault is loaded (`503` while starting). The Docker image ships a `HEALTHCHECK` that polls it; point Coolify's health check at the same path.
 - **robots.txt** — auto-generated at `/robots.txt`; allows all major AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot) and references the sitemap
 - **llms.txt** — auto-generated at `/llms.txt` following the llmstxt.org standard; lists site sections and recent posts with summaries to help AI systems understand the site's content
 - **OpenGraph / Twitter Card** — per-page meta tags for rich link previews; uses banner image if set
@@ -275,6 +276,8 @@ ghcr.io/airenare/inkstone:latest
 ```
 
 Set environment variables (`VAULT_REPO`, `SECRET_KEY`, etc.) in Coolify's env section — they are passed to the container at runtime and the entrypoint clones/pulls the vault on start.
+
+Under the app's **Health Checks** tab, enable the health check with path `/healthz`, port `8000`, method `GET`, expected status `200`. The image also has a built-in `HEALTHCHECK`, so Docker marks the container healthy or unhealthy even without this setting.
 
 ### 2. Vault webhook → Coolify redeploy
 

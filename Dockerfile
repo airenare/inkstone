@@ -1,7 +1,7 @@
 FROM python:3.11-slim
 
-# git is needed at runtime to clone/pull the vault
-RUN apt-get update && apt-get install -y --no-install-recommends git \
+# git: clone/pull the vault at runtime; curl: container healthcheck
+RUN apt-get update && apt-get install -y --no-install-recommends git curl \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -15,5 +15,9 @@ RUN chmod +x /app/entrypoint.sh
 ENV VAULT_PATH=/vault
 
 EXPOSE 8000
+
+# /healthz returns 200 once the vault is loaded (503 while starting).
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
+    CMD curl -fsS http://127.0.0.1:8000/healthz || exit 1
 ENTRYPOINT ["/app/entrypoint.sh"]
 CMD ["gunicorn", "-w", "5", "-b", "0.0.0.0:8000", "app:app"]

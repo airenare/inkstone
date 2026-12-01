@@ -44,6 +44,10 @@ On first start the entrypoint clones the vault into the container. On subsequent
 > [!tip] Automatic updates
 > Set up a GitHub webhook pointing at `http://yourhost:8000/webhook` with the same `WEBHOOK_SECRET` to trigger a vault pull on every push. No restart needed.
 
+## Health check
+
+The image includes a `HEALTHCHECK` that polls `http://127.0.0.1:8000/healthz` (`curl` is installed for this). Check the status with `docker ps` (the `STATUS` column shows `healthy` or `unhealthy`) or `docker inspect --format '{{.State.Health.Status}}' <container>`. See [[Production Deployment]] for the endpoint's response format.
+
 ## Build and run manually
 
 ```bash

@@ -23,7 +23,8 @@ The easiest setup uses the pre-built image from GHCR. Coolify pulls it directly 
 3. Set environment variables: `VAULT_REPO`, `SECRET_KEY`, `HIDE_ATTRIBUTION`, etc.
 4. Set the exposed port to `8000`
 5. Enable **Let's Encrypt** for automatic SSL
-6. Deploy
+6. Under **Health Checks**, enable it with path `/healthz`, port `8000`, method `GET`, expected status `200`
+7. Deploy
 
 The container entrypoint clones your vault on first start and pulls it on subsequent starts. No build step, no source checkout needed.
 
@@ -38,6 +39,12 @@ When a new InkStone version is released, a fresh image is pushed to GHCR automat
 - Scheduled: in your Coolify app, enable **Scheduled Deployments** and set a cron expression (e.g. `0 3 * * *` for nightly at 3 AM). Coolify will pull `:latest` and redeploy on that schedule.
 
 There's no mechanism for instant push-triggered updates to third-party deployments. It would require adding a secret to the InkStone repo itself, which only the maintainer can do. Scheduled redeployment is the practical alternative.
+
+### Health check
+
+InkStone exposes `/healthz`. It returns `200` with `{"status": "ok", "version": "…", "pages": N}` once the vault has loaded, and `503` with `{"status": "starting"}` before that. It is unauthenticated, never cached, and reveals only the version and page count.
+
+The Docker image also ships a built-in `HEALTHCHECK` that polls this endpoint every 30 seconds (60-second start period, to leave time for the vault clone). Coolify's own health check, configured as above, takes precedence when enabled. With either one on, Coolify waits for a healthy container before switching traffic, so a broken deploy never replaces a working one.
 
 ## Webhook for live updates
 

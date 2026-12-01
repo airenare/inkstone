@@ -235,6 +235,28 @@ def inject_globals():
 # ROUTES
 # =========================================
 
+@app.route("/healthz")
+def healthz():
+    """Liveness/readiness probe for Docker, Coolify, load balancers.
+
+    Cheap and unauthenticated: only triggers the initial vault load and
+    exposes only the version and published page count.
+    """
+    if not post_store.is_loaded():
+        post_store.maybe_reload()  # initial load only
+    if not post_store.is_loaded():
+        resp = jsonify({"status": "starting"})
+        resp.status_code = 503
+    else:
+        resp = jsonify({
+            "status": "ok",
+            "version": VERSION,
+            "pages": len(post_store.ALL_POSTS),
+        })
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
+
+
 @app.route("/webhook", methods=["POST"])
 def vault_webhook():
     if WEBHOOK_SECRET:

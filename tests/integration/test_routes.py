@@ -226,3 +226,21 @@ def test_blog_listing_has_meta_description(client):
     resp = client.get("/blog")
     html = resp.data.decode()
     assert '<meta name="description"' in html
+
+
+def test_healthz_ok(client):
+    resp = client.get("/healthz")
+    assert resp.status_code == 200
+    data = resp.get_json()
+    assert data["status"] == "ok"
+    assert data["pages"] >= 0 and "version" in data
+    assert resp.headers["Cache-Control"] == "no-store"
+
+
+def test_healthz_not_loaded_returns_503(client, monkeypatch):
+    import posts
+
+    monkeypatch.setattr(posts, "_last_signature", None)
+    resp = client.get("/healthz")
+    assert resp.status_code == 503
+    assert resp.get_json()["status"] == "starting"

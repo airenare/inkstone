@@ -1520,6 +1520,11 @@ def vault_signature(vault_path=None):
     return tuple(entries)
 
 
+def is_loaded():
+    """True once the vault has been loaded successfully at least once."""
+    return _last_signature is not None
+
+
 def force_reload():
     """Make maybe_reload() reload on the next request."""
     global _last_signature, _last_check_time
