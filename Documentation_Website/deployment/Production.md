@@ -44,7 +44,7 @@ There's no mechanism for instant push-triggered updates to third-party deploymen
 
 InkStone exposes `/healthz`. It returns `200` with `{"status": "ok", "version": "…", "pages": N}` once the vault has loaded, and `503` with `{"status": "starting"}` before that. It is unauthenticated, never cached, and reveals only the version and page count.
 
-The Docker image also ships a built-in `HEALTHCHECK` that polls this endpoint every 30 seconds (60-second start period, to leave time for the vault clone). Coolify's own health check, configured as above, takes precedence when enabled. With either one on, Coolify waits for a healthy container before switching traffic, so a broken deploy never replaces a working one.
+The Docker image also ships a built-in `HEALTHCHECK` that polls this endpoint every 30 seconds (60-second start period, to leave time for the vault clone). Coolify's own health check, configured as above, takes precedence when enabled. Coolify runs its check inside the container with `wget`, so both `curl` and `wget` are installed in the image. Double-check the path is spelled `/healthz`. With either one on, Coolify waits for a healthy container before switching traffic, so a broken deploy never replaces a working one.
 
 ## Webhook for live updates
 

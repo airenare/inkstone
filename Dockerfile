@@ -1,7 +1,8 @@
 FROM python:3.11-slim
 
-# git: clone/pull the vault at runtime; curl: container healthcheck
-RUN apt-get update && apt-get install -y --no-install-recommends git curl \
+# git: clone/pull the vault at runtime; curl + wget: healthchecks
+# (Docker HEALTHCHECK uses curl; Coolify's own check uses wget)
+RUN apt-get update && apt-get install -y --no-install-recommends git curl wget \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app

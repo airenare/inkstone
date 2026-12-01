@@ -46,7 +46,7 @@ On first start the entrypoint clones the vault into the container. On subsequent
 
 ## Health check
 
-The image includes a `HEALTHCHECK` that polls `http://127.0.0.1:8000/healthz` (`curl` is installed for this). Check the status with `docker ps` (the `STATUS` column shows `healthy` or `unhealthy`) or `docker inspect --format '{{.State.Health.Status}}' <container>`. See [[Production Deployment]] for the endpoint's response format.
+The image includes a `HEALTHCHECK` that polls `http://127.0.0.1:8000/healthz` (`curl` and `wget` are installed for this and for Coolify's own check). Check the status with `docker ps` (the `STATUS` column shows `healthy` or `unhealthy`) or `docker inspect --format '{{.State.Health.Status}}' <container>`. See [[Production Deployment]] for the endpoint's response format.
 
 ## Build and run manually
 
