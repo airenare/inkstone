@@ -51,6 +51,8 @@ FROM "InkStone_Docs/features"
 SORT title asc
 ```
 
+Each row renders as `Title: value`, with a colon between the note link and the expression, as in Obsidian.
+
 ---
 
 ## FROM

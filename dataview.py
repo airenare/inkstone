@@ -497,7 +497,7 @@ def _execute_dv_query(parsed, dataview_index):
                 for row in ctx.get("rows", []):
                     link = _render_dv_value(row.get("file", {}).get("link", ""))
                     extra = (
-                        f' — {_render_dv_value(_eval_dv_expr(list_expr, row))}'
+                        f': {_render_dv_value(_eval_dv_expr(list_expr, row))}'
                         if list_expr else ""
                     )
                     html += f'<li>{link}{extra}</li>\n'
@@ -508,7 +508,7 @@ def _execute_dv_query(parsed, dataview_index):
             for ctx in contexts:
                 link = _render_dv_value(ctx.get("file", {}).get("link", ""))
                 extra = (
-                    f' — {_render_dv_value(_eval_dv_expr(list_expr, ctx))}'
+                    f': {_render_dv_value(_eval_dv_expr(list_expr, ctx))}'
                     if list_expr else ""
                 )
                 html += f'<li>{link}{extra}</li>\n'

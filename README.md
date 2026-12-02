@@ -66,7 +66,7 @@ Notes placed in the **vault root** (no subfolder) are served at `/slug` with no 
 
 ### Dataview
 
-- **Table and list queries** — `TABLE` and `LIST` queries in fenced ` ```dataview ``` ` blocks executed server-side; supports `FROM`, `WHERE`, `SORT`, `LIMIT`, `GROUP BY` with per-group headings; `TABLE` auto-prepends a File column matching Obsidian's output; `FROM` supports `"folder1" OR "folder2"` and `AND` for multi-folder filtering
+- **Table and list queries** — `TABLE` and `LIST` queries in fenced ` ```dataview ``` ` blocks executed server-side; supports `FROM`, `WHERE`, `SORT`, `LIMIT`, `GROUP BY` with per-group headings; `TABLE` auto-prepends a File column matching Obsidian's output; `LIST expr` renders `Link: value`, matching Obsidian; `FROM` supports `"folder1" OR "folder2"` and `AND` for multi-folder filtering
 - **Inline queries** — `` `= this.field` `` or `` `$= this.field` `` expressions in prose evaluated against the current note's frontmatter; `dv.pages("#tag").length` for vault-wide counts
 - **Obsidian Bases** — publish with `website: true` or filename marker `Title__website.base`; feature on listings with `featured: true` or filename marker `__featured`; views render as filtered, sorted HTML tables with live data. Embed any base view inline in a note with `![[BaseName.base]]`
 

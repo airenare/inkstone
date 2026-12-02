@@ -239,3 +239,13 @@ def test_inline_dollar_equals_syntax():
     ctx = {"title": "My Note", "file": {"name": "My Note"}}
     result = convert_dataview_inline("Title: `$= this.title`", ctx)
     assert '<span class="dv-inline">My Note</span>' in result
+
+
+def test_list_with_expression_uses_colon_separator():
+    index = _make_index(
+        _make_post("Quick Start", folder="docs", metadata={"summary": "Go"}),
+    )
+    parsed = _parse_dv_query('LIST summary\nFROM "docs"')
+    result = _execute_dv_query(parsed, index)
+    assert ": Go" in result
+    assert "—" not in result
