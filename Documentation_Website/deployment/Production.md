@@ -46,6 +46,16 @@ InkStone exposes `/healthz`. It returns `200` with `{"status": "ok", "version": 
 
 The Docker image also ships a built-in `HEALTHCHECK` that polls this endpoint every 30 seconds (60-second start period, to leave time for the vault clone). Coolify's own health check, configured as above, takes precedence when enabled. Coolify runs its check inside the container with `wget`, so both `curl` and `wget` are installed in the image. Double-check the path is spelled `/healthz`. With either one on, Coolify waits for a healthy container before switching traffic, so a broken deploy never replaces a working one.
 
+### Auto-deploy from GitHub Actions behind Cloudflare
+
+If your Coolify dashboard sits behind Cloudflare's proxy, check these when the deploy step fails:
+
+- **HTTP 403 with a "Just a moment..." page:** Cloudflare is challenging GitHub's runner IPs. On the free plan, Bot Fight Mode cannot be bypassed by a custom rule. Turn it off for the zone and add a custom rule that issues a **Managed Challenge** for your Coolify hostname, excluding `/api/v1/deploy` and `/webhooks/`, so the dashboard stays protected. Alternatives: call Coolify over SSH on `localhost`, or use Coolify's scheduled redeployments.
+- **HTTP 405 "changed to a POST request":** Coolify 4.7+ needs `POST` for `/api/v1/deploy`. The workflow already uses it.
+- **HTTP 401/403 from Coolify itself:** the API token is missing or lacks the deploy permission.
+
+Test from a real workflow run. Requests from your own machine are usually not challenged, so a local `curl` proves nothing.
+
 ## Webhook for live updates
 
 To update the site content without redeploying:

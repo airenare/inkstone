@@ -102,6 +102,12 @@ Nav links are auto-generated from top-level `SECTION_ROUTES` keys (direct childr
 8. `convert_note_blocks()` — ` ```note /path [full] [nodate] ``` ` → placeholder div; resolved post-load by `_resolve_note_blocks()`
 9. `markdown.markdown()` — standard extensions: `fenced_code`, `tables`, `toc`, `md_in_html`, `codehilite`
 
+### Deployment pipeline (Coolify + Cloudflare)
+
+Push to `main` → `.github/workflows/docker.yml` (tests, build, push `ghcr.io/airenare/inkstone:latest` + `:<sha>`) → last step POSTs the Coolify deploy webhook with `Authorization: Bearer $COOLIFY_TOKEN` (secrets `COOLIFY_WEBHOOK`, `COOLIFY_TOKEN`; step skips if the webhook secret is unset). Coolify 4.7+ requires **POST** for `/api/v1/deploy`. The image has `curl` and `wget` because Coolify's health check runs `wget` and the Dockerfile `HEALTHCHECK` uses `curl`.
+
+**Cloudflare gotcha:** Bot Fight Mode (free plan) challenges GitHub's runner IPs ("Just a moment...", HTTP 403) and cannot be skipped by custom rules. It was turned off for the zone on 2026-12-02 and replaced by a Managed Challenge custom rule on the Coolify dashboard host (deploy API and `/webhooks/` exempt). Test from a real GitHub run: local curl is never challenged. Full details, IDs and revert steps are in the local memory note `project_deploy_cloudflare_coolify`. Never commit the origin IP or Cloudflare IDs.
+
 ### Frontend
 
 - `frontend/templates/base.html` — master template; all JS (lightbox, sliders, copy-to-clipboard); dynamic nav; `{% block meta %}` for per-page OG/Twitter tags
