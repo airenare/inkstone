@@ -46,8 +46,14 @@ jobs:
 
       - name: Trigger Coolify redeploy
         run: |
-          if [ -n "$COOLIFY_WEBHOOK" ]; then
-            curl --silent --fail "$COOLIFY_WEBHOOK"
+          if [ -z "$COOLIFY_WEBHOOK" ]; then
+            echo "COOLIFY_WEBHOOK not set; skipping redeploy."
+            exit 0
           fi
+          curl --silent --show-error --fail \
+            -H "Authorization: Bearer $COOLIFY_TOKEN" \
+            "$COOLIFY_WEBHOOK" > /dev/null
+          echo "Coolify redeploy triggered."
         env:
           COOLIFY_WEBHOOK: ${{ secrets.COOLIFY_WEBHOOK }}
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}

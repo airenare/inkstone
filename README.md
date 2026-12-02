@@ -296,7 +296,7 @@ edit note in Obsidian → git push vault → GitHub webhook → Coolify pull lat
 
 ### 3. Auto-update when InkStone itself updates
 
-The repo ships a GitHub Actions workflow that builds and pushes a fresh image to GHCR on every push to `main`. To have your Coolify instance pick it up automatically, add your Coolify deploy webhook URL as a `COOLIFY_WEBHOOK` secret in your fork or in your own deployment pipeline.
+The repo ships a GitHub Actions workflow that builds and pushes a fresh image to GHCR on every push to `main`. To have your Coolify instance pick it up automatically, add two Actions secrets in your fork (Settings → Secrets and variables → Actions): `COOLIFY_WEBHOOK` (the deploy URL from the app's Webhooks tab) and `COOLIFY_TOKEN` (a Coolify API token with deploy permission, from Keys & Tokens → API tokens). The workflow sends the token as a Bearer header and skips the step if `COOLIFY_WEBHOOK` is unset.
 
 ---
 
