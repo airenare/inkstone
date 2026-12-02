@@ -50,10 +50,13 @@ jobs:
             echo "COOLIFY_WEBHOOK not set; skipping redeploy."
             exit 0
           fi
-          curl --silent --show-error --fail \
+          status=$(curl --silent --show-error --output /tmp/coolify.txt \
+            --write-out "%{http_code}" \
             -H "Authorization: Bearer $COOLIFY_TOKEN" \
-            "$COOLIFY_WEBHOOK" > /dev/null
-          echo "Coolify redeploy triggered."
+            "$COOLIFY_WEBHOOK")
+          echo "Coolify responded HTTP $status"
+          head -c 500 /tmp/coolify.txt; echo
+          case "$status" in 2*) ;; *) exit 1 ;; esac
         env:
           COOLIFY_WEBHOOK: ${{ secrets.COOLIFY_WEBHOOK }}
           COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
