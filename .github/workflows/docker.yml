@@ -50,7 +50,7 @@ jobs:
             echo "COOLIFY_WEBHOOK not set; skipping redeploy."
             exit 0
           fi
-          status=$(curl --silent --show-error --output /tmp/coolify.txt \
+          status=$(curl --silent --show-error --request POST --output /tmp/coolify.txt \
             --write-out "%{http_code}" \
             -H "Authorization: Bearer $COOLIFY_TOKEN" \
             "$COOLIFY_WEBHOOK")
