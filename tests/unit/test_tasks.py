@@ -49,6 +49,9 @@ def test_nested_fence_left_literal():
 def test_rollover_only_for_relative_dates(monkeypatch):
     import tasks
 
+    # Isolate module state so other tests never see a stale render date.
+    monkeypatch.setattr(tasks, "_state", {"date": None, "relative": False})
+
     idx = _index("- [ ] x 📅 2026-12-01")
     monkeypatch.setattr(tasks, "today", lambda: date(2026, 12, 1))
     tasks.begin_render()
